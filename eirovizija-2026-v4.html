@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Eirovīzija 2026" />
+  <meta name="theme-color" content="#080514" />
+  <title>Eirovīzija 2026 — Premium Balsošana 🎤</title>
+  <style>
+    :root {
+      --bg: #080514;
+      --bg-card: rgba(20, 14, 42, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --accent: #ec4899;
+      --accent-2: #8b5cf6;
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --bronze: #f59e0b;
+      --green: #34d399;
+      --cyan: #38bdf8;
+      --red: #fb7185;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(236, 72, 153, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.25), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.14), transparent 50%),
+        linear-gradient(180deg, #080514 0%, #110b29 50%, #05030d 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 125px);
+    }
+
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 300;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 5, 20, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+    }
+    .topbar-inner {
+      max-width: 720px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; box-shadow: 0 6px 20px rgba(236, 72, 153, 0.42);
+    }
+    .brand h1 { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand p { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .user-chip {
+      background: rgba(30, 20, 60, 0.92);
+      border: 1px solid rgba(236, 72, 153, 0.48);
+      color: #fce7f3; border-radius: 999px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(30, 20, 60, 0.85);
+      color: var(--text); font-size: 15px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .container {
+      max-width: 720px; margin: 0 auto; padding: 12px 12px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Live Banner & Lock Banner */
+    .live-banner {
+      background: linear-gradient(90deg, rgba(236,72,153,0.22), rgba(139,92,246,0.22));
+      border: 1px solid rgba(236,72,153,0.6);
+      border-radius: 15px; padding: 10px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 0 20px rgba(236,72,153,0.22);
+      animation: pulseGlow 2.2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(236,72,153,0.2); }
+      50% { box-shadow: 0 0 26px rgba(236,72,153,0.42); }
+    }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #fb7185; margin-right: 6px; animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .lock-banner {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3; border-radius: 13px; padding: 9px 12px;
+      font-size: 12px; font-weight: 800; text-align: center;
+    }
+
+    /* Hero / Progress */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(30, 18, 66, 0.9), rgba(20, 12, 46, 0.9));
+      border: 1px solid rgba(236, 72, 153, 0.28);
+      border-radius: 16px; padding: 11px 13px;
+      display: flex; flex-direction: column; gap: 7px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .progress-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+    }
+    .progress-head strong { color: #fff; }
+    .progress-track { width: 100%; height: 8px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #34d399);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    /* Wrapped Card */
+    .wrapped-card {
+      background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(139,92,246,0.25), rgba(56,189,248,0.18));
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px; padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .wrapped-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+    .wrapped-stat {
+      background: rgba(8,5,20,0.55); border-radius: 12px; padding: 8px 4px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .wrapped-val { font-size: 15px; font-weight: 900; color: #fff; }
+    .wrapped-lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    /* Top 3 Prediction Card */
+    .predict-card {
+      background: var(--bg-card); border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .predict-title { font-size: 12.5px; font-weight: 900; color: #fde047; }
+    .predict-selects { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .predict-row { display: flex; align-items: center; gap: 8px; }
+    .predict-select {
+      flex: 1; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(8,5,20,0.88);
+      color: #fff; font-size: 12.5px; font-weight: 700; outline: none;
+    }
+
+    /* Search & Filter row */
+    .search-input {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(15, 10, 32, 0.85);
+      color: #fff; font-size: 13px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .filters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .filter-btn {
+      padding: 8px 6px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(20, 14, 42, 0.78); color: var(--muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: linear-gradient(90deg, rgba(236,72,153,0.38), rgba(139,92,246,0.38));
+      border-color: rgba(236, 72, 153, 0.75); color: #fff;
+    }
+
+    .share-btn {
+      width: 100%; padding: 10px 14px; border-radius: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.12); color: #bae6fd;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .share-btn:active { transform: scale(0.98); }
+
+    .tab-pane { display: flex; flex-direction: column; gap: 10px; animation: fadeSlide 0.2s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Song Card */
+    .song-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px 13px;
+      display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .song-card.rated { border-color: rgba(52, 211, 153, 0.42); }
+    .song-card.douze {
+      border-color: rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.18);
+    }
+    .song-card.now-live {
+      border-color: #ec4899;
+      box-shadow: 0 0 24px rgba(236, 72, 153, 0.45);
+      background: linear-gradient(180deg, rgba(46, 18, 66, 0.94), rgba(20, 14, 42, 0.94));
+    }
+
+    .song-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .song-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .song-num {
+      width: 24px; height: 24px; border-radius: 8px;
+      background: rgba(255,255,255,0.08); color: var(--muted);
+      font-size: 11px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .flag { font-size: 27px; line-height: 1; flex-shrink: 0; }
+    .song-title-wrap { min-width: 0; }
+    .country-name { font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+    .song-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .song-actions-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .yt-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid rgba(251,113,133,0.4); background: rgba(251,113,133,0.12);
+      color: #fda4af; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+    }
+    .my-score-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+      background: rgba(236, 72, 153, 0.22); border: 1px solid rgba(236, 72, 153, 0.55); color: #fbcfe8;
+      white-space: nowrap;
+    }
+    .my-score-pill.gold {
+      background: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.65); color: #fde047;
+    }
+    .my-score-pill.empty {
+      background: rgba(255,255,255,0.06); border-color: var(--border); color: var(--muted);
+    }
+
+    /* 1-12 Rating Grid */
+    .rate-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .rate-btn {
+      padding: 8px 0; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(11, 7, 28, 0.75); color: #e2e8f0;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .rate-btn:active { transform: scale(0.92); }
+    .rate-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .rate-btn.selected {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: #f472b6; color: #fff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
+    }
+    .rate-btn.selected.n12 {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-color: #fde047; color: #0b071c;
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.55);
+    }
+
+    /* Emoji reactions bar */
+    .react-bar {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .react-btn {
+      padding: 4px 8px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05); color: #e2e8f0;
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .react-btn.mine {
+      background: rgba(139,92,246,0.28); border-color: rgba(139,92,246,0.7); color: #fff;
+    }
+
+    .song-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 11px; color: var(--muted);
+    }
+    .real-badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(251, 191, 36, 0.16); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.42);
+    }
+
+    /* Podium */
+    .podium {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      align-items: end; gap: 8px; margin-bottom: 2px;
+    }
+    .podium-slot {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 17px; padding: 10px 6px; text-align: center;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .podium-slot:active { transform: scale(0.96); }
+    .podium-slot.first {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.18), rgba(20, 14, 42, 0.94));
+      padding-top: 16px; padding-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(251, 191, 36, 0.16);
+    }
+    .podium-slot.second {
+      border-color: rgba(203, 213, 225, 0.45);
+      background: linear-gradient(180deg, rgba(203, 213, 225, 0.1), rgba(20, 14, 42, 0.94));
+    }
+    .podium-slot.third {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), rgba(20, 14, 42, 0.94));
+    }
+    .podium-medal { font-size: 20px; line-height: 1; }
+    .podium-flag { font-size: 26px; line-height: 1.1; }
+    .podium-name { font-size: 12px; font-weight: 900; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .podium-pts { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .podium-sub { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+
+    /* Leaderboard Card */
+    .lb-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: transform 0.12s ease;
+    }
+    .lb-card:active { transform: scale(0.985); }
+    .lb-card.top1 {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(20, 14, 42, 0.92));
+    }
+    .lb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lb-pos { width: 26px; text-align: center; font-size: 16px; font-weight: 900; color: var(--muted); flex-shrink: 0; }
+    .lb-name { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .lb-right { text-align: right; flex-shrink: 0; }
+    .lb-pts { font-size: 20px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .lb-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+    /* Awards */
+    .award-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .award-card {
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .award-lbl { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .award-val { font-size: 14px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .award-sub { font-size: 10.5px; color: #f472b6; font-weight: 700; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(8, 5, 20, 0.95);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 7px 12px calc(env(safe-area-inset-bottom, 0px) + 7px);
+    }
+    .nav-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .nav-btn {
+      position: relative;
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      border-radius: 12px; padding: 6px 5px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active {
+      background: rgba(236, 72, 153, 0.18);
+      border-color: rgba(236, 72, 153, 0.45); color: #fbcfe8;
+    }
+    .unread-dot {
+      position: absolute; top: 4px; right: 18%;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #fb7185; border: 2px solid #080514;
+      display: none;
+    }
+    .unread-dot.show { display: block; }
+
+    /* Chat */
+    .chat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      height: calc(100vh - 250px); min-height: 360px; max-height: 580px;
+    }
+    .chat-messages {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding-right: 4px;
+    }
+    .chat-msg {
+      max-width: 86%; padding: 8px 11px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08);
+      align-self: flex-start; font-size: 13px; line-height: 1.35;
+    }
+    .chat-msg.me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.32), rgba(139, 92, 246, 0.32));
+      border-color: rgba(236, 72, 153, 0.45);
+    }
+    .chat-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 10px; color: var(--muted); font-weight: 700; margin-bottom: 2px;
+    }
+    .chat-mention { color: #fde047; font-weight: 800; }
+    .chat-reacts { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+    .chat-rbtn {
+      font-size: 10.5px; padding: 2px 6px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.28);
+      color: #e2e8f0; cursor: pointer;
+    }
+    .chat-rbtn.active { border-color: #ec4899; background: rgba(236,72,153,0.25); }
+    .chat-form { display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .chat-input {
+      flex: 1; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(7, 4, 18, 0.85);
+      color: #fff; font-size: 13.5px; outline: none;
+    }
+    .chat-send-btn {
+      padding: 0 16px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(7, 4, 18, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto;
+      background: rgba(20, 14, 42, 0.98); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-head h2 { font-size: 17px; font-weight: 900; }
+
+    .text-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(7, 4, 18, 0.8);
+      color: #fff; font-size: 15px; outline: none;
+    }
+    .btn-primary {
+      width: 100%; padding: 12px; border-radius: 13px; border: none;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      color: #fff; font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%; padding: 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+      color: #e2e8f0; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .vote-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); font-size: 12.5px;
+    }
+    .admin-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 12px;
+    }
+    .admin-input {
+      width: 60px; padding: 6px; border-radius: 8px; text-align: center;
+      border: 1px solid var(--border); background: rgba(7, 4, 18, 0.85); color: #fff; font-weight: 800;
+    }
+    .admin-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.06);
+      font-size: 13px; font-weight: 800;
+    }
+    .live-pill-btn {
+      padding: 4px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); cursor: pointer;
+    }
+    .live-pill-btn.active {
+      background: rgba(236,72,153,0.3); border-color: #ec4899; color: #fff;
+    }
+
+    .toast {
+      position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 50%;
+      transform: translateX(-50%); z-index: 200;
+      background: rgba(20, 14, 42, 0.96); border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #6ee7b7; padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🎤</div>
+        <div>
+          <h1>Eirovīzija 2026</h1>
+          <p id="subHeader">Fināla dziesmu vērtēšana</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="userChip" class="user-chip" type="button">👤 <span id="userNameTop">Pievienoties</span></button>
+        <button id="adminBtn" class="icon-btn" type="button" title="Admin panelis (PIN: 2026)">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tagad skan (LIVE) banner -->
+    <div id="liveBanner" class="live-banner" style="display:none;">
+      <div style="min-width:0;">
+        <div style="font-size:10px;font-weight:900;color:#f9a8d4;text-transform:uppercase;"><span class="live-dot"></span>Tagad uz skatuves</div>
+        <div id="liveSongText" style="font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
+      </div>
+      <button id="jumpLiveBtn" class="live-pill-btn active" type="button">Vērtēt →</button>
+    </div>
+
+    <!-- Balsošana slēgta banner -->
+    <div id="lockBanner" class="lock-banner" style="display:none;">
+      🔒 Balsošana ir slēgta! Gaidām rezultātus.
+    </div>
+
+    <!-- Progress -->
+    <div class="hero-card">
+      <div class="progress-head">
+        <span>Tavas novērtētās dziesmas: <strong id="progressText">0 / 25</strong></span>
+        <span id="progressPct" style="color:#f472b6;">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Sadaļa: VĒRTĒT -->
+    <section id="tab-rate" class="tab-pane">
+      <!-- Uzmini TOP 3 bonusa prognoze -->
+      <div class="predict-card">
+        <div class="predict-title">🔮 Uzmini īsto TOP 3 (bonusa spēle)</div>
+        <div class="predict-selects">
+          <div class="predict-row"><span>🥇</span><select id="pred1" class="predict-select"></select></div>
+          <div class="predict-row"><span>🥈</span><select id="pred2" class="predict-select"></select></div>
+          <div class="predict-row"><span>🥉</span><select id="pred3" class="predict-select"></select></div>
+        </div>
+        <button id="savePredBtn" class="btn-primary" style="padding:9px;font-size:13px;" type="button">Saglabāt TOP 3 prognozi</button>
+      </div>
+
+      <input id="searchInput" class="search-input" type="search" placeholder="🔍 Meklēt valsti, izpildītāju vai dziesmu..." />
+      <div class="filters-grid" id="rateFilters">
+        <button class="filter-btn active" data-filter="all">Visas (25)</button>
+        <button class="filter-btn" data-filter="unrated">Nevērtētās</button>
+        <button class="filter-btn" data-filter="rated">Novērtētās</button>
+      </div>
+      <div id="songsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- Sadaļa: KOPVĒRTĒJUMS -->
+    <section id="tab-leaderboard" class="tab-pane" style="display:none;">
+      <button id="shareBtn" class="share-btn" type="button">📋 Kopēt draugu TOP 3 WhatsApp čatam</button>
+      <div id="podiumContainer"></div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">
+        Uzspied uz jebkuras dziesmas, lai redzētu, kurš draugs cik punktus iedeva 👇
+      </div>
+      <div id="leaderboardList" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </section>
+
+    <!-- Sadaļa: SPĒLĒTĀJI -->
+    <section id="tab-players" class="tab-pane" style="display:none;">
+      <div id="wrappedCard" class="wrapped-card" style="display:none;"></div>
+      <div id="awardsContainer" class="award-grid"></div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">
+        Precizitātes līga & Head-to-Head — uzspied uz spēlētāja 👇
+      </div>
+      <div id="playersList" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </section>
+
+    <!-- Sadaļa: ČATS -->
+    <section id="tab-chat" class="tab-pane" style="display:none;">
+      <div class="chat-card">
+        <div id="chatMessages" class="chat-messages">
+          <div style="text-align:center;color:var(--muted);font-size:12px;padding:16px;">Vēl nav ziņu. Esi pirmais, kas uzraksta!</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" class="chat-input" type="text" maxlength="260" placeholder="Ziņa visiem... (vari izmantot @vārds)" autocomplete="off" />
+          <button class="chat-send-btn" type="submit">➤</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="rate" type="button">
+        <span class="ico">⭐</span>
+        <span>Vērtēt</span>
+      </button>
+      <button class="nav-btn" data-tab="leaderboard" type="button">
+        <span class="ico">🏆</span>
+        <span>Kopvērtējums</span>
+      </button>
+      <button class="nav-btn" data-tab="players" type="button">
+        <span class="ico">👥</span>
+        <span>Spēlētāji</span>
+      </button>
+      <button class="nav-btn" data-tab="chat" type="button">
+        <span class="unread-dot" id="chatUnreadDot"></span>
+        <span class="ico">💬</span>
+        <span>Čats</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Vārda ievades modālis -->
+  <div id="joinModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head"><h2>Pievienojies balsošanai</h2></div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.45;">
+        Ievadi savu vārdu. Ja atver spēli no citas ierīces/pārlūka un ievadi jau esošu vārdu, tu pieslēgsies esošajam profilam bez dublikātiem!
+      </p>
+      <input id="usernameInput" class="text-input" type="text" maxlength="22" placeholder="piem., Anna" />
+      <button id="joinBtn" class="btn-primary" type="button">Saglabāt un sākt</button>
+    </div>
+  </div>
+
+  <!-- Detaļu modālis -->
+  <div id="detailModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="detailTitle">Detaļas</h2>
+        <button id="closeDetailModal" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="detailBody" style="display:flex;flex-direction:column;gap:7px;max-height:56vh;overflow-y:auto;"></div>
+      <button id="closeDetailBtn" class="btn-secondary" type="button">Aizvērt</button>
+    </div>
+  </div>
+
+  <!-- PIN modālis Admin panelim -->
+  <div id="pinModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🔒 Admin piekļuve</h2>
+        <button id="closePinModal" class="icon-btn" type="button">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);">Ievadi PIN kodu (noklusējums: <b>2026</b>), lai vadītu Live dziesmu, slēgtu balsošanu vai ievadītu reālos punktus.</p>
+      <input id="pinInput" class="text-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN kods" style="text-align:center;font-size:20px;font-weight:900;letter-spacing:0.2em;" />
+      <button id="pinSubmitBtn" class="btn-primary" type="button">Atbloķēt</button>
+    </div>
+  </div>
+
+  <!-- Admin modālis -->
+  <div id="adminModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ Admin vadība</h2>
+        <button id="closeAdminModal" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="admin-toggle">
+        <span>🔒 Slēgt balsošanu</span>
+        <input id="adminLockToggle" type="checkbox" style="width:20px;height:20px;accent-color:#ec4899;" />
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);">Atzīmē „LIVE”, lai izceltu dziesmu uz skatuves, un ievadi oficiālos fināla punktus:</p>
+      <div id="adminList" style="display:flex;flex-direction:column;gap:7px;max-height:52vh;overflow-y:auto;"></div>
+      <button id="saveAdminBtn" class="btn-primary" type="button">💾 Saglabāt visus iestatījumus un punktus</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Saglabāts ✓</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCo51ec6yiKX-_lVH7DJGKNbiA1vmWw6yw",
+      authDomain: "uzmini-vardu.firebaseapp.com",
+      projectId: "uzmini-vardu",
+      storageBucket: "uzmini-vardu.firebasestorage.app",
+      messagingSenderId: "792235062152",
+      appId: "1:792235062152:web:a11ec29e6db4c1ec25003d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const USERS_COL = "esc_users";
+    const REAL_COL = "esc_real_scores";
+    const CHAT_COL = "esc_chat";
+    const LOCAL_NAME_KEY = "esc_username_v1";
+    const LOCAL_UID_KEY = "esc_device_id_v1";
+    const LOCAL_CHAT_SEEN_KEY = "esc_chat_seen_ts_v1";
+    const ADMIN_PIN = "2026";
+    const REACTIONS = ["🔥", "😂", "😭", "💃", "😴"];
+    const CHAT_EMOJIS = ["❤️", "😂", "👍"];
+
+    let deviceId = localStorage.getItem(LOCAL_UID_KEY);
+    if (!deviceId) {
+      deviceId = "e_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem(LOCAL_UID_KEY, deviceId);
+    }
+
+    const SONGS = [
+      { id: "s01", num: 1, flag: "🇩🇰", country: "Dānija", artist: "Søren Torpegaard Lund", title: "Før vi går hjem" },
+      { id: "s02", num: 2, flag: "🇩🇪", country: "Vācija", artist: "Sarah Engels", title: "Fire" },
+      { id: "s03", num: 3, flag: "🇮🇱", country: "Izraēla", artist: "Noam Bettan", title: "Michelle" },
+      { id: "s04", num: 4, flag: "🇧🇪", country: "Beļģija", artist: "Essyla", title: "Dancing on the Ice" },
+      { id: "s05", num: 5, flag: "🇦🇱", country: "Albānija", artist: "Alis", title: "Nân" },
+      { id: "s06", num: 6, flag: "🇬🇷", country: "Grieķija", artist: "Akylas", title: "Ferto" },
+      { id: "s07", num: 7, flag: "🇺🇦", country: "Ukraina", artist: "Leléka", title: "Ridnym" },
+      { id: "s08", num: 8, flag: "🇦🇺", country: "Austrālija", artist: "Delta Goodrem", title: "Eclipse" },
+      { id: "s09", num: 9, flag: "🇷🇸", country: "Serbija", artist: "Lavina", title: "Kraj mene" },
+      { id: "s10", num: 10, flag: "🇲🇹", country: "Malta", artist: "Aidan", title: "Bella" },
+      { id: "s11", num: 11, flag: "🇨🇿", country: "Čehija", artist: "Daniel Žižka", title: "Crossroads" },
+      { id: "s12", num: 12, flag: "🇧🇬", country: "Bulgārija", artist: "Dara", title: "Bangaranga" },
+      { id: "s13", num: 13, flag: "🇭🇷", country: "Horvātija", artist: "Lelek", title: "Andromeda" },
+      { id: "s14", num: 14, flag: "🇬🇧", country: "Lielbritānija", artist: "Look Mum No Computer", title: "Eins, Zwei, Drei" },
+      { id: "s15", num: 15, flag: "🇫🇷", country: "Francija", artist: "Monroe", title: "Regarde !" },
+      { id: "s16", num: 16, flag: "🇲🇩", country: "Moldova", artist: "Satoshi", title: "Viva, Moldova" },
+      { id: "s17", num: 17, flag: "🇫🇮", country: "Somija", artist: "Linda Lampenius & Pete Parkkonen", title: "Liekinheitin" },
+      { id: "s18", num: 18, flag: "🇵🇱", country: "Polija", artist: "Alicja", title: "Pray" },
+      { id: "s19", num: 19, flag: "🇱🇹", country: "Lietuva", artist: "Lion Ceccah", title: "Sólo quiero más" },
+      { id: "s20", num: 20, flag: "🇸🇪", country: "Zviedrija", artist: "Felicia", title: "My System" },
+      { id: "s21", num: 21, flag: "🇨🇾", country: "Kipra", artist: "Antigoni", title: "Jalla" },
+      { id: "s22", num: 22, flag: "🇮🇹", country: "Itālija", artist: "Sal Da Vinci", title: "Per sempre sì" },
+      { id: "s23", num: 23, flag: "🇳🇴", country: "Norvēģija", artist: "Jonas Lovv", title: "Ya Ya Ya" },
+      { id: "s24", num: 24, flag: "🇷🇴", country: "Rumānija", artist: "Alexandra Căpitănescu", title: "Choke Me" },
+      { id: "s25", num: 25, flag: "🇦🇹", country: "Austrija", artist: "Cosmó", title: "Tanzschein" }
+    ];
+
+    let username = localStorage.getItem(LOCAL_NAME_KEY) || "";
+    let usersData = {};
+    let realScores = {};
+    let isLocked = false;
+    let liveSongId = "";
+    let chatData = [];
+    let currentTab = "rate";
+    let rateFilter = "all";
+    let searchQuery = "";
+    let adminUnlocked = false;
+    let lastChatSeen = Number(localStorage.getItem(LOCAL_CHAT_SEEN_KEY) || 0);
+
+    function haptic(ms = 12) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById("confettiCanvas");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const colors = ["#fbbf24", "#ec4899", "#8b5cf6", "#34d399", "#ffffff"];
+      const parts = Array.from({ length: 75 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5, vy: 2.8 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 3.5, rot: Math.random() * Math.PI,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += 0.08;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 120) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function getMyRatings() {
+      return usersData[deviceId]?.ratings || {};
+    }
+
+    function getMyReactions() {
+      return usersData[deviceId]?.reactions || {};
+    }
+
+    function initPredictionSelects() {
+      const opts = `<option value="">— Izvēlies dziesmu —</option>` +
+        SONGS.map(s => `<option value="${s.id}">${s.flag} ${s.country} — ${s.title}</option>`).join("");
+      ["pred1", "pred2", "pred3"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.innerHTML) el.innerHTML = opts;
+      });
+    }
+
+    function syncPredictionSelects() {
+      const p = usersData[deviceId]?.top3Pred || {};
+      if (document.getElementById("pred1")) document.getElementById("pred1").value = p.p1 || "";
+      if (document.getElementById("pred2")) document.getElementById("pred2").value = p.p2 || "";
+      if (document.getElementById("pred3")) document.getElementById("pred3").value = p.p3 || "";
+      ["pred1", "pred2", "pred3", "savePredBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isLocked;
+      });
+    }
+
+    function updateBanners() {
+      document.getElementById("lockBanner").style.display = isLocked ? "block" : "none";
+      const lb = document.getElementById("liveBanner");
+      const liveSong = SONGS.find(s => s.id === liveSongId);
+      if (liveSong) {
+        lb.style.display = "flex";
+        document.getElementById("liveSongText").textContent = `${liveSong.flag} ${liveSong.country} — ${liveSong.artist}`;
+      } else {
+        lb.style.display = "none";
+      }
+    }
+
+    function updateHeader() {
+      document.getElementById("userNameTop").textContent = username || "Pievienoties";
+      const myR = getMyRatings();
+      const count = Object.keys(myR).length;
+      const pct = Math.round((count / SONGS.length) * 100);
+      document.getElementById("progressText").textContent = `${count} / ${SONGS.length}`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function countReactionsForSong(songId) {
+      const counts = {};
+      REACTIONS.forEach(e => counts[e] = 0);
+      Object.values(usersData).forEach(u => {
+        const r = u.reactions?.[songId];
+        if (r && counts[r] !== undefined) counts[r]++;
+      });
+      return counts;
+    }
+
+    function renderRate() {
+      const list = document.getElementById("songsList");
+      const myR = getMyRatings();
+      const myReacts = getMyReactions();
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = SONGS.filter(s => {
+        if (rateFilter === "unrated" && myR[s.id] != null) return false;
+        if (rateFilter === "rated" && myR[s.id] == null) return false;
+        if (q) {
+          const hay = `${s.country} ${s.artist} ${s.title}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:26px;">Nav atrastu dziesmu!</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(s => {
+        const val = myR[s.id];
+        const real = realScores[s.id];
+        const is12 = val === 12;
+        const isLive = s.id === liveSongId;
+        const nums = Array.from({ length: 12 }, (_, i) => i + 1);
+        const rCounts = countReactionsForSong(s.id);
+        const ytQuery = encodeURIComponent(`Eurovision 2026 ${s.country} ${s.artist} ${s.title}`);
+
+        return `
+          <div id="song-${s.id}" class="song-card ${val != null ? "rated" : ""} ${is12 ? "douze" : ""} ${isLive ? "now-live" : ""}">
+            <div class="song-top">
+              <div class="song-info">
+                <div class="song-num">${s.num}</div>
+                <div class="flag">${s.flag}</div>
+                <div class="song-title-wrap">
+                  <div class="country-name">
+                    ${escapeHtml(s.country)}
+                    ${isLive ? `<span style="font-size:9px;background:#ec4899;color:#fff;padding:1px 5px;border-radius:99px;">LIVE</span>` : ""}
+                  </div>
+                  <div class="song-meta">${escapeHtml(s.artist)} — „${escapeHtml(s.title)}”</div>
+                </div>
+              </div>
+              <div class="song-actions-right">
+                <a class="yt-btn" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener" title="Klausīties YouTube">▶</a>
+                <div class="my-score-pill ${val == null ? "empty" : (is12 ? "gold" : "")}">${val != null ? (is12 ? `🏆 12` : `⭐ ${val}`) : "—"}</div>
+              </div>
+            </div>
+            <div class="rate-grid">
+              ${nums.map(n => `<button class="rate-btn ${val === n ? "selected" : ""} ${val === n && n === 12 ? "n12" : ""}" data-song="${s.id}" data-val="${n}" type="button" ${isLocked ? "disabled" : ""}>${n}</button>`).join("")}
+            </div>
+            <div class="react-bar">
+              ${REACTIONS.map(em => `
+                <button class="react-btn ${myReacts[s.id] === em ? "mine" : ""}" data-react-song="${s.id}" data-react-em="${em}" type="button">
+                  ${em} ${rCounts[em] > 0 ? rCounts[em] : ""}
+                </button>
+              `).join("")}
+            </div>
+            <div class="song-footer">
+              <span>${val != null ? (is12 ? "🎉 Douze points!" : `Tavs vērtējums: ${val} pt`) : "Izvēlies vērtējumu no 1 līdz 12"}</span>
+              ${real != null ? `<span class="real-badge">Reālie: ${real} pt</span>` : `<span>${isLocked ? "🔒 Slēgts" : "Nav reālo punktu"}</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".rate-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (isLocked) { showToast("🔒 Balsošana ir slēgta!"); return; }
+          if (!username) { openJoinModal(); return; }
+          const songId = btn.getAttribute("data-song");
+          const score = Number(btn.getAttribute("data-val"));
+          const existing = { ...(usersData[deviceId]?.ratings || {}) };
+          existing[songId] = score;
+          try {
+            await setDoc(doc(db, USERS_COL, deviceId), {
+              name: username, ratings: existing, updatedAt: Date.now()
+            }, { merge: true });
+            haptic(score === 12 ? 25 : 10);
+            if (score === 12) { launchConfetti(); showToast("🎉 Douze points (12 pt) saglabāti!"); }
+            else showToast(`Saglabāti ${score} pt ✓`);
+          } catch (e) { showToast("Kļūda saglabājot!"); }
+        });
+      });
+
+      list.querySelectorAll("[data-react-song]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!username) { openJoinModal(); return; }
+          const songId = btn.getAttribute("data-react-song");
+          const em = btn.getAttribute("data-react-em");
+          const existing = { ...(usersData[deviceId]?.reactions || {}) };
+          if (existing[songId] === em) delete existing[songId];
+          else existing[songId] = em;
+          try {
+            await setDoc(doc(db, USERS_COL, deviceId), {
+              name: username, reactions: existing, updatedAt: Date.now()
+            }, { merge: true });
+            haptic(6);
+          } catch (e) {}
+        });
+      });
+    }
+
+    function getSortedSongs() {
+      const users = Object.values(usersData);
+      const rows = SONGS.map(s => {
+        let sum = 0, cnt = 0;
+        users.forEach(u => {
+          const v = u.ratings?.[s.id];
+          if (v != null) { sum += Number(v); cnt++; }
+        });
+        const avg = cnt > 0 ? (sum / cnt).toFixed(1) : "—";
+        const real = realScores[s.id];
+        return { ...s, sum, cnt, avg, real };
+      });
+      rows.sort((a, b) => (b.sum - a.sum) || (Number(b.avg) - Number(a.avg)));
+      return rows;
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById("leaderboardList");
+      const podium = document.getElementById("podiumContainer");
+      const rows = getSortedSongs();
+
+      if (rows[0] && rows[0].sum > 0) {
+        const [first, second, third] = rows;
+        podium.innerHTML = `
+          <div class="podium">
+            <div class="podium-slot second" data-song-detail="${second.id}">
+              <div class="podium-medal">🥈</div>
+              <div class="podium-flag">${second.flag}</div>
+              <div class="podium-name">${escapeHtml(second.country)}</div>
+              <div class="podium-pts">${second.sum} pt</div>
+              <div class="podium-sub">Vid.: ${second.avg}</div>
+            </div>
+            <div class="podium-slot first" data-song-detail="${first.id}">
+              <div class="podium-medal">🥇</div>
+              <div class="podium-flag">${first.flag}</div>
+              <div class="podium-name">${escapeHtml(first.country)}</div>
+              <div class="podium-pts">${first.sum} pt</div>
+              <div class="podium-sub">Vid.: ${first.avg}</div>
+            </div>
+            <div class="podium-slot third" data-song-detail="${third.id}">
+              <div class="podium-medal">🥉</div>
+              <div class="podium-flag">${third.flag}</div>
+              <div class="podium-name">${escapeHtml(third.country)}</div>
+              <div class="podium-pts">${third.sum} pt</div>
+              <div class="podium-sub">Vid.: ${third.avg}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        podium.innerHTML = "";
+      }
+
+      list.innerHTML = rows.map((r, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
+        return `
+          <div class="lb-card ${i === 0 ? "top1" : ""}" data-song-detail="${r.id}">
+            <div class="lb-left">
+              <div class="lb-pos">${medal}</div>
+              <div class="flag" style="font-size:22px;">${r.flag}</div>
+              <div style="min-width:0;">
+                <div class="lb-name">${escapeHtml(r.country)}</div>
+                <div class="lb-sub">${escapeHtml(r.title)} • Vid.: ${r.avg} (${r.cnt} bals.) ${r.real != null ? `• <b style="color:#fde047;">Reālie: ${r.real}</b>` : ""}</div>
+              </div>
+            </div>
+            <div class="lb-right">
+              <div class="lb-pts">${r.sum}</div>
+              <div class="lb-lbl">draugu pt</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-song-detail]").forEach(el => {
+        el.addEventListener("click", () => openSongDetail(el.getAttribute("data-song-detail")));
+      });
+    }
+
+    function openSongDetail(songId) {
+      const s = SONGS.find(x => x.id === songId);
+      if (!s) return;
+      document.getElementById("detailTitle").textContent = `${s.flag} ${s.country} — balsis`;
+      const votes = Object.values(usersData)
+        .filter(u => u.ratings?.[songId] != null)
+        .map(u => ({ name: u.name || "Spēlētājs", val: Number(u.ratings[songId]) }))
+        .sort((a, b) => b.val - a.val);
+
+      const real = realScores[songId];
+      let html = real != null ? `<div class="vote-row" style="border:1px solid rgba(251,191,36,0.45);"><b style="color:#fde047;">🏆 Oficiālie Eirovīzijas punkti</b><b style="color:#fde047;">${real} pt</b></div>` : "";
+      if (votes.length === 0) {
+        html += `<div style="text-align:center;color:var(--muted);padding:16px;">Vēl neviens nav novērtējis šo dziesmu.</div>`;
+      } else {
+        html += votes.map(v => `<div class="vote-row"><span>${escapeHtml(v.name)}</span><b style="color:${v.val === 12 ? "#fde047" : "#f472b6"};">${v.val === 12 ? "🏆 12 pt" : `${v.val} pt`}</b></div>`).join("");
+      }
+      document.getElementById("detailBody").innerHTML = html;
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    // Accuracy league helper (compares user's TOP 3 prediction to real top 3 scores)
+    function calcTop3Bonus(user) {
+      const pred = user.top3Pred;
+      const realEntries = Object.entries(realScores);
+      if (!pred || realEntries.length < 3) return 0;
+      const realTop3 = realEntries.sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]);
+      let pts = 0;
+      if (pred.p1 && pred.p1 === realTop3[0]) pts += 10;
+      else if (pred.p1 && realTop3.includes(pred.p1)) pts += 4;
+      if (pred.p2 && pred.p2 === realTop3[1]) pts += 7;
+      else if (pred.p2 && realTop3.includes(pred.p2)) pts += 3;
+      if (pred.p3 && pred.p3 === realTop3[2]) pts += 5;
+      else if (pred.p3 && realTop3.includes(pred.p3)) pts += 2;
+      return pts;
+    }
+
+    function renderPlayers() {
+      const wrappedEl = document.getElementById("wrappedCard");
+      const awardsEl = document.getElementById("awardsContainer");
+      const list = document.getElementById("playersList");
+      const entries = Object.entries(usersData);
+
+      if (entries.length === 0) {
+        wrappedEl.style.display = "none";
+        awardsEl.innerHTML = "";
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;">Vēl neviens nav pievienojies.</div>`;
+        return;
+      }
+
+      // Personal Eurovision Wrapped card
+      const myR = getMyRatings();
+      const myVals = Object.entries(myR);
+      if (myVals.length > 0) {
+        const myAvg = (myVals.reduce((a, [, v]) => a + Number(v), 0) / myVals.length).toFixed(1);
+        const topEntry = [...myVals].sort((a, b) => b[1] - a[1])[0];
+        const favSong = SONGS.find(s => s.id === topEntry[0]);
+        // Similarity to group average
+        const groupRows = getSortedSongs();
+        let diffSum = 0, diffCnt = 0;
+        myVals.forEach(([sid, mv]) => {
+          const g = groupRows.find(x => x.id === sid);
+          if (g && g.cnt > 1) {
+            diffSum += Math.abs(Number(mv) - Number(g.avg));
+            diffCnt++;
+          }
+        });
+        const matchPct = diffCnt > 0 ? Math.max(0, Math.round(100 - (diffSum / diffCnt) * 14)) : 100;
+
+        wrappedEl.style.display = "flex";
+        wrappedEl.innerHTML = `
+          <div style="font-size:11px;font-weight:900;color:#fbcfe8;text-transform:uppercase;letter-spacing:0.05em;">✨ Tavs Eurovision Wrapped</div>
+          <div class="wrapped-grid">
+            <div class="wrapped-stat">
+              <div class="wrapped-val">${favSong ? favSong.flag : "—"}</div>
+              <div class="wrapped-lbl">${favSong ? escapeHtml(favSong.country) : "Favorīts"}</div>
+            </div>
+            <div class="wrapped-stat">
+              <div class="wrapped-val">${myAvg}</div>
+              <div class="wrapped-lbl">Vid. atzīme</div>
+            </div>
+            <div class="wrapped-stat">
+              <div class="wrapped-val" style="color:#34d399;">${matchPct}%</div>
+              <div class="wrapped-lbl">Gaume ar grupu</div>
+            </div>
+          </div>
+        `;
+      } else {
+        wrappedEl.style.display = "none";
+      }
+
+      const stats = entries.map(([id, u]) => {
+        const ratings = u.ratings || {};
+        const vals = Object.values(ratings).map(Number);
+        const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+        const bonus = calcTop3Bonus(u);
+        return { id, name: u.name || "Spēlētājs", count: vals.length, avg, bonus };
+      }).sort((a, b) => (b.bonus - a.bonus) || (b.count - a.count));
+
+      const withVotes = stats.filter(s => s.avg !== null);
+      if (withVotes.length >= 2) {
+        const generous = [...withVotes].sort((a, b) => b.avg - a.avg)[0];
+        const strict = [...withVotes].sort((a, b) => a.avg - b.avg)[0];
+        awardsEl.innerHTML = `
+          <div class="award-card">
+            <span class="award-lbl">💖 Dāsnākais žūrijā</span>
+            <span class="award-val">${escapeHtml(generous.name)}</span>
+            <span class="award-sub">Vid.: ${generous.avg.toFixed(1)} pt</span>
+          </div>
+          <div class="award-card">
+            <span class="award-lbl">🧐 Skarbākais kritiķis</span>
+            <span class="award-val">${escapeHtml(strict.name)}</span>
+            <span class="award-sub" style="color:#38bdf8;">Vid.: ${strict.avg.toFixed(1)} pt</span>
+          </div>
+        `;
+      } else {
+        awardsEl.innerHTML = "";
+      }
+
+      list.innerHTML = stats.map(st => `
+        <div class="lb-card" data-player-detail="${escapeHtml(st.id)}">
+          <div class="lb-left">
+            <div class="lb-pos">${st.id === deviceId ? "⭐" : "👤"}</div>
+            <div>
+              <div class="lb-name">${escapeHtml(st.name)}${st.id === deviceId ? " (Tu)" : ""}</div>
+              <div class="lb-sub">Novērtētas ${st.count}/${SONGS.length} dziesmas • Vid.: ${st.avg !== null ? st.avg.toFixed(1) : "—"}</div>
+            </div>
+          </div>
+          <div class="lb-right">
+            ${Object.keys(realScores).length >= 3
+              ? `<div class="lb-pts" style="font-size:17px;">+${st.bonus}</div><div class="lb-lbl">TOP3 pt</div>`
+              : `<span style="color:var(--muted);font-size:18px;">›</span>`
+            }
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-player-detail]").forEach(el => {
+        el.addEventListener("click", () => openPlayerDetail(el.getAttribute("data-player-detail")));
+      });
+    }
+
+    function openPlayerDetail(id) {
+      const u = usersData[id];
+      if (!u) return;
+      const ratings = u.ratings || {};
+      const myR = getMyRatings();
+      const isMe = id === deviceId;
+      document.getElementById("detailTitle").textContent = isMe ? `👤 ${u.name} (Tu)` : `⚔️ ${u.name} vs Tu`;
+      const rows = SONGS
+        .map(s => ({ ...s, val: ratings[s.id], myVal: myR[s.id] }))
+        .sort((a, b) => (b.val || 0) - (a.val || 0));
+      document.getElementById("detailBody").innerHTML = rows.map(r => `
+        <div class="vote-row">
+          <span>${r.flag} ${escapeHtml(r.country)}</span>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <b style="color:${r.val != null ? "#f472b6" : "var(--muted)"};">${r.val != null ? `${r.val} pt` : "—"}</b>
+            ${!isMe ? `<span style="font-size:11px;color:#38bdf8;">(Tu: ${r.myVal != null ? r.myVal : "—"})</span>` : ""}
+          </span>
+        </div>
+      `).join("");
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function renderAdminList() {
+      document.getElementById("adminLockToggle").checked = isLocked;
+      const list = document.getElementById("adminList");
+      list.innerHTML = SONGS.map(s => `
+        <div class="admin-row">
+          <span style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.num}. ${s.flag} <b>${escapeHtml(s.country)}</b></span>
+          <button class="live-pill-btn ${liveSongId === s.id ? "active" : ""}" data-set-live="${s.id}" type="button">LIVE</button>
+          <input class="admin-input" type="number" min="0" max="1000" id="real-${s.id}" value="${realScores[s.id] != null ? realScores[s.id] : ""}" placeholder="pt" />
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-set-live]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-set-live");
+          liveSongId = (liveSongId === id) ? "" : id;
+          renderAdminList();
+        });
+      });
+    }
+
+    function formatChatTime(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleTimeString("lv-LV", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatMentions(text) {
+      return escapeHtml(text).replace(/(@[^\s.,!?]+)/g, '<span class="chat-mention">$1</span>');
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chatMessages");
+      if (!box) return;
+      const dot = document.getElementById("chatUnreadDot");
+      const latestTs = chatData.reduce((mx, m) => Math.max(mx, m.createdAt || 0), 0);
+
+      if (currentTab === "chat") {
+        lastChatSeen = latestTs;
+        localStorage.setItem(LOCAL_CHAT_SEEN_KEY, String(lastChatSeen));
+        dot.classList.remove("show");
+      } else if (latestTs > lastChatSeen) {
+        dot.classList.add("show");
+      }
+
+      if (chatData.length === 0) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px;">Vēl nav ziņu. Esi pirmais, kas uzraksta!</div>`;
+        return;
+      }
+      const sorted = [...chatData].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      box.innerHTML = sorted.map(m => {
+        const isMe = m.uid === deviceId;
+        const reacts = m.reacts || {};
+        return `
+          <div class="chat-msg ${isMe ? "me" : ""}">
+            <div class="chat-meta">
+              <span>${escapeHtml(m.name || "Spēlētājs")}</span>
+              <span>${formatChatTime(m.createdAt)}</span>
+            </div>
+            <div>${formatMentions(m.text)}</div>
+            <div class="chat-reacts">
+              ${CHAT_EMOJIS.map(em => {
+                const arr = Array.isArray(reacts[em]) ? reacts[em] : [];
+                const active = arr.includes(deviceId);
+                return `<button class="chat-rbtn ${active ? "active" : ""}" data-msg-id="${m.id}" data-msg-em="${em}" type="button">${em} ${arr.length > 0 ? arr.length : ""}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+
+      box.querySelectorAll("[data-msg-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!username) { openJoinModal(); return; }
+          const msgId = btn.getAttribute("data-msg-id");
+          const em = btn.getAttribute("data-msg-em");
+          const msgObj = chatData.find(x => x.id === msgId);
+          if (!msgObj) return;
+          const reacts = { ...(msgObj.reacts || {}) };
+          const arr = Array.isArray(reacts[em]) ? [...reacts[em]] : [];
+          const idx = arr.indexOf(deviceId);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(deviceId);
+          reacts[em] = arr;
+          try {
+            await updateDoc(doc(db, CHAT_COL, msgId), { reacts });
+          } catch (e) {}
+        });
+      });
+    }
+
+    function renderAll() {
+      initPredictionSelects();
+      syncPredictionSelects();
+      updateBanners();
+      updateHeader();
+      renderRate();
+      renderLeaderboard();
+      renderPlayers();
+      renderChat();
+    }
+
+    // Event listeners
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-rate").style.display = currentTab === "rate" ? "flex" : "none";
+        document.getElementById("tab-leaderboard").style.display = currentTab === "leaderboard" ? "flex" : "none";
+        document.getElementById("tab-players").style.display = currentTab === "players" ? "flex" : "none";
+        document.getElementById("tab-chat").style.display = currentTab === "chat" ? "flex" : "none";
+        if (currentTab === "chat") renderChat();
+        haptic(6);
+      });
+    });
+
+    document.getElementById("jumpLiveBtn").addEventListener("click", () => {
+      if (!liveSongId) return;
+      currentTab = "rate";
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === "rate"));
+      document.getElementById("tab-rate").style.display = "flex";
+      document.getElementById("tab-leaderboard").style.display = "none";
+      document.getElementById("tab-players").style.display = "none";
+      document.getElementById("tab-chat").style.display = "none";
+      const el = document.getElementById(`song-${liveSongId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("savePredBtn").addEventListener("click", async () => {
+      if (isLocked) { showToast("🔒 Balsošana ir slēgta!"); return; }
+      if (!username) { openJoinModal(); return; }
+      const p1 = document.getElementById("pred1").value;
+      const p2 = document.getElementById("pred2").value;
+      const p3 = document.getElementById("pred3").value;
+      try {
+        await setDoc(doc(db, USERS_COL, deviceId), {
+          name: username, top3Pred: { p1, p2, p3 }, updatedAt: Date.now()
+        }, { merge: true });
+        haptic(15);
+        showToast("🔮 TOP 3 prognoze saglabāta!");
+      } catch (e) { showToast("Kļūda saglabājot!"); }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderRate();
+    });
+
+    document.querySelectorAll("#rateFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        rateFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll("#rateFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRate();
+      });
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const top = getSortedSongs().slice(0, 3);
+      const text = [
+        "🎤 Mūsu draugu Eirovīzijas TOP 3:",
+        top[0] ? `🥇 ${top[0].flag} ${top[0].country} — ${top[0].sum} pt (vid. ${top[0].avg})` : "",
+        top[1] ? `🥈 ${top[1].flag} ${top[1].country} — ${top[1].sum} pt (vid. ${top[1].avg})` : "",
+        top[2] ? `🥉 ${top[2].flag} ${top[2].country} — ${top[2].sum} pt (vid. ${top[2].avg})` : "",
+        `\nBalso arī tu: ${window.location.href}`
+      ].filter(Boolean).join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        haptic(15);
+        showToast("TOP 3 nokopēts WhatsApp čatam ✓");
+      } catch (e) { showToast("Neizdevās nokopēt"); }
+    });
+
+    document.getElementById("chatForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!username) { openJoinModal(); return; }
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      try {
+        await addDoc(collection(db, CHAT_COL), {
+          uid: deviceId, name: username, text, reacts: {}, createdAt: Date.now()
+        });
+        haptic(8);
+      } catch (err) { showToast("Kļūda sūtot ziņu!"); }
+    });
+
+    function openJoinModal() {
+      document.getElementById("usernameInput").value = username;
+      document.getElementById("joinModal").classList.remove("hidden");
+    }
+    document.getElementById("userChip").addEventListener("click", openJoinModal);
+    document.getElementById("joinBtn").addEventListener("click", async () => {
+      const val = document.getElementById("usernameInput").value.trim();
+      if (!val) return;
+      const existingEntry = Object.entries(usersData).find(
+        ([, u]) => (u.name || "").trim().toLowerCase() === val.toLowerCase()
+      );
+      if (existingEntry) {
+        const [existingId, existingUser] = existingEntry;
+        deviceId = existingId;
+        username = existingUser.name || val;
+        localStorage.setItem(LOCAL_UID_KEY, deviceId);
+        localStorage.setItem(LOCAL_NAME_KEY, username);
+        document.getElementById("joinModal").classList.add("hidden");
+        renderAll();
+        haptic(15);
+        showToast(`Pieslēdzies esošajam kontam: ${username} ✓`);
+        return;
+      }
+      username = val;
+      localStorage.setItem(LOCAL_NAME_KEY, username);
+      document.getElementById("joinModal").classList.add("hidden");
+      try {
+        await setDoc(doc(db, USERS_COL, deviceId), { name: username, updatedAt: Date.now() }, { merge: true });
+      } catch (e) {}
+      renderAll();
+      haptic(12);
+      showToast(`Sveiks, ${username}!`);
+    });
+
+    document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
+    document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
+
+    // Admin PIN & Save
+    document.getElementById("adminBtn").addEventListener("click", () => {
+      if (adminUnlocked) {
+        renderAdminList();
+        document.getElementById("adminModal").classList.remove("hidden");
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinModal").classList.remove("hidden");
+      }
+    });
+    document.getElementById("closePinModal").addEventListener("click", () => document.getElementById("pinModal").classList.add("hidden"));
+    document.getElementById("pinSubmitBtn").addEventListener("click", () => {
+      if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
+        adminUnlocked = true;
+        document.getElementById("pinModal").classList.add("hidden");
+        renderAdminList();
+        document.getElementById("adminModal").classList.remove("hidden");
+      } else { showToast("Nepareizs PIN kods!"); }
+    });
+    document.getElementById("closeAdminModal").addEventListener("click", () => document.getElementById("adminModal").classList.add("hidden"));
+    document.getElementById("saveAdminBtn").addEventListener("click", async () => {
+      const payload = {};
+      SONGS.forEach(s => {
+        const v = document.getElementById(`real-${s.id}`).value.trim();
+        if (v !== "") payload[s.id] = Number(v);
+      });
+      const lockedVal = document.getElementById("adminLockToggle").checked;
+      try {
+        await setDoc(doc(db, REAL_COL, "final2026"), {
+          scores: payload,
+          locked: lockedVal,
+          liveSongId: liveSongId || "",
+          updatedAt: Date.now()
+        }, { merge: true });
+        document.getElementById("adminModal").classList.add("hidden");
+        showToast("Admin iestatījumi un punkti saglabāti ✓");
+      } catch (e) { showToast("Kļūda saglabājot!"); }
+    });
+
+    // Firebase realtime listeners
+    onSnapshot(collection(db, USERS_COL), snap => {
+      const next = {};
+      snap.forEach(d => next[d.id] = d.data());
+      usersData = next;
+      renderAll();
+    });
+    onSnapshot(doc(db, REAL_COL, "final2026"), snap => {
+      if (snap.exists()) {
+        const data = snap.data();
+        realScores = data.scores || {};
+        isLocked = !!data.locked;
+        liveSongId = data.liveSongId || "";
+      } else {
+        realScores = {}; isLocked = false; liveSongId = "";
+      }
+      renderAll();
+    });
+    onSnapshot(collection(db, CHAT_COL), snap => {
+      const next = [];
+      snap.forEach(d => next.push({ id: d.id, ...d.data() }));
+      chatData = next;
+      renderChat();
+    });
+
+    if (!username) openJoinModal();
+    else renderAll();
+  </script>
+</body>
+</html>
